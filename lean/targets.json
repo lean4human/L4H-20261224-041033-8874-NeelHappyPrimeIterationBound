@@ -9,5 +9,33 @@
   "harness_revision": "c3cc674c329f4bbd68aeccbe70e4f853dbaeba06",
   "repository": "lean4human/L4H-20261224-041033-8874-NeelHappyPrimeIterationBound",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "state": "preparing",
+      "target_digest": "6c92b8bec92459c223d7eb61c8cf1ccc5e5ba4bf4bcc299f40a3e5f1a50e6da0",
+      "source": {
+        "revision": "b73de8bf5e82007f292f9a0cda6dcdc1477d11b0",
+        "path": "README.md",
+        "sha256": "505aa73f7ecad2220d94c61a8b141b2858c404470090bc7c96d501017b592cc8",
+        "authors": [
+          "Harry E. Neel"
+        ],
+        "locator": "Harry E. Neel, OEIS A396234, revision thirty one, lines five and eight, minimum number of iterations for the smaller member.",
+        "prior_credit": "Harry E. Neel stated the lower bound in the second revision of A396234. Sean A. Irvine edited the comment in revision twenty one."
+      },
+      "reading": {
+        "en": {
+          "statement": "Let $S(n)$ be the sum of the squares of the decimal digits of $n$. Call $n$ happy if some iterate of $S$ reaches $1$. Consider consecutive primes $p$ and $p+6$ such that both are happy and $S(p)$ and $S(p+6)$ are both prime.\n\nFor every such pair the smaller prime $p$ needs at least three iterations to reach $1$. More precisely, if $S^k(p)=1$ for an integer $k\\ge 0$, then $k\\ge 3$.",
+          "title": "A lower bound of three digit iterations for Neel’s smaller primes",
+          "value": "This lower bound applies to every qualifying start, including any beyond the computed list."
+        },
+        "zh": {
+          "statement": "记 $S(n)$ 为正整数 $n$ 的十进制各位数字的平方和。若反复施行 $S$ 能到达 $1$，就称 $n$ 为快乐数。考虑一对相邻素数 $p$ 和 $p+6$，要求两者都是快乐数，且 $S(p)$ 和 $S(p+6)$ 也都是素数。\n\n对每一对这样的素数，较小的素数 $p$ 至少要经过三次迭代才到达 $1$。确切地说，对任意非负整数 $k$，若 $S^k(p)=1$，则 $k\\ge 3$。",
+          "title": "Neel 数列中较小的素数至少迭代三次才到达一",
+          "value": "这个下界针对所有合格的起点，也包括已计算范围以外的起点。"
+        }
+      }
+    }
+  }
 }
