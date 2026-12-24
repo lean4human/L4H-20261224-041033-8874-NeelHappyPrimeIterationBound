@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "written-result",
-      "state": "preparing",
-      "target_digest": "6c92b8bec92459c223d7eb61c8cf1ccc5e5ba4bf4bcc299f40a3e5f1a50e6da0",
-      "source": {
-        "revision": "b73de8bf5e82007f292f9a0cda6dcdc1477d11b0",
-        "path": "README.md",
-        "sha256": "505aa73f7ecad2220d94c61a8b141b2858c404470090bc7c96d501017b592cc8",
-        "authors": [
-          "Harry E. Neel"
-        ],
-        "locator": "Harry E. Neel, OEIS A396234, revision thirty one, lines five and eight, minimum number of iterations for the smaller member.",
-        "prior_credit": "Harry E. Neel stated the lower bound in the second revision of A396234. Sean A. Irvine edited the comment in revision twenty one."
-      },
       "reading": {
         "en": {
           "statement": "Let $S(n)$ be the sum of the squares of the decimal digits of $n$. Call $n$ happy if some iterate of $S$ reaches $1$. Consider consecutive primes $p$ and $p+6$ such that both are happy and $S(p)$ and $S(p+6)$ are both prime.\n\nFor every such pair the smaller prime $p$ needs at least three iterations to reach $1$. More precisely, if $S^k(p)=1$ for an integer $k\\ge 0$, then $k\\ge 3$.",
@@ -35,7 +23,43 @@
           "title": "Neel 数列中较小的素数至少迭代三次才到达一",
           "value": "这个下界针对所有合格的起点，也包括已计算范围以外的起点。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "The happy condition supplies at least one hitting time. The lower bound concerns all hitting times including the first. The claim does not include an upper bound.",
+        "correspondence": {
+          "conclusion": "That time is at least three.",
+          "correspondence": "The digit list is decimal. Squaring and adding ignores its order. Each endpoint has its own existential iterate. Both first images must be prime. Excluding every prime strictly inside the gap enforces adjacency. The happy condition supplies at least one hitting time. The lower bound concerns all hitting times including the first. The claim does not include an upper bound.",
+          "definitions": "The exponent denotes iteration, with $S^0(p)=p$. Count steps from the smaller endpoint.",
+          "hypotheses": "A qualifying start and any nonnegative hitting time.",
+          "reviewer": "site-review-cKySuKJb4zvTm46F7d0KduHy34wKNcUzhSeMb6FYGd4",
+          "scope": "The happy condition supplies at least one hitting time. The lower bound concerns all hitting times including the first. The claim does not include an upper bound.",
+          "source_statement": "Let $S(n)$ be the sum of the squares of the decimal digits of $n$. Call $n$ happy if some iterate of $S$ reaches $1$. Consider consecutive primes $p$ and $p+6$ such that both are happy and $S(p)$ and $S(p+6)$ are both prime.\n\nFor every such pair the smaller prime $p$ needs at least three iterations to reach $1$. More precisely, if $S^k(p)=1$ for an integer $k\\ge 0$, then $k\\ge 3$."
+        },
+        "dependencies": "Decimal digits, list sum, primality, iteration and the natural order.",
+        "domains": "The exponent denotes iteration, with $S^0(p)=p$. Count steps from the smaller endpoint.",
+        "evidence": {
+          "audit_sha256": "2f4c0d89e0e6b10f8ad87bcc24f91aa267ebe9cddc11ecb92ac22a117c3db60d",
+          "owner_pull_request": 1,
+          "proposal_sha256": "929fd1d1b6b23ad4393c76b1247affd4da6e5e65ac49d8c61a1f00dd7ca4ac86"
+        },
+        "nonvacuity": "The first start reaches one after three steps.",
+        "preparer": "site-publication-b73de8bf5e82007f292f9a0cda6dcdc1477d11b0",
+        "reviewer": "site-review-cKySuKJb4zvTm46F7d0KduHy34wKNcUzhSeMb6FYGd4",
+        "source_sha256": "505aa73f7ecad2220d94c61a8b141b2858c404470090bc7c96d501017b592cc8",
+        "target_digest": "6c92b8bec92459c223d7eb61c8cf1ccc5e5ba4bf4bcc299f40a3e5f1a50e6da0"
+      },
+      "source": {
+        "authors": [
+          "Harry E. Neel"
+        ],
+        "locator": "Harry E. Neel, OEIS A396234, revision thirty one, lines five and eight, minimum number of iterations for the smaller member.",
+        "path": "README.md",
+        "prior_credit": "Harry E. Neel stated the lower bound in the second revision of A396234. Sean A. Irvine edited the comment in revision twenty one.",
+        "revision": "b73de8bf5e82007f292f9a0cda6dcdc1477d11b0",
+        "sha256": "505aa73f7ecad2220d94c61a8b141b2858c404470090bc7c96d501017b592cc8"
+      },
+      "state": "ready",
+      "target_digest": "6c92b8bec92459c223d7eb61c8cf1ccc5e5ba4bf4bcc299f40a3e5f1a50e6da0"
     }
   }
 }

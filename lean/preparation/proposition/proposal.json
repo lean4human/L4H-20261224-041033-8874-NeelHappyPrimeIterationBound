@@ -1,0 +1,123 @@
+{
+  "clauses": [
+    {
+      "excerpt": "squares of their digits",
+      "id": "decimal",
+      "lean_fragment": "Nat.digits 10 n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "sums of the squares",
+      "id": "square",
+      "lean_fragment": "map (fun x => x ^ 2)).sum",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "eventually reach a value of 1",
+      "id": "orbit",
+      "lean_fragment": "∃ k : ℕ, neelStep^[k] n = 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "p, p+6",
+      "id": "gap",
+      "lean_fragment": "p.Prime ∧ (p + 6).Prime",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "consecutive primes",
+      "id": "adjacent",
+      "lean_fragment": "∀ t : ℕ, p < t → t < p + 6 → ¬ t.Prime",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "both primes eventually reach",
+      "id": "both",
+      "lean_fragment": "neelHappy p ∧ neelHappy (p + 6)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "first iteration of both terms are also prime",
+      "id": "images",
+      "lean_fragment": "(neelStep p).Prime ∧ (neelStep (p + 6)).Prime",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "All terms of this sequence",
+      "id": "lower",
+      "lean_fragment": "neelPair p →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a minimum of three iterations",
+      "id": "bound",
+      "lean_fragment": "∀ k : ℕ, neelStep^[k] p = 1 → 3 ≤ k",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-b73de8bf5e82007f292f9a0cda6dcdc1477d11b0",
+  "reading": {
+    "en": {
+      "contribution": "This lower bound applies to every qualifying start, including any beyond the computed list.",
+      "credit": "Harry E. Neel stated the lower bound in the second revision of A396234. Sean A. Irvine edited the comment in revision twenty one.",
+      "motivation": "The first example reaches one in three steps. Could a qualifying start arrive sooner?",
+      "statement": "Let $S(n)$ be the sum of the squares of the decimal digits of $n$. Call $n$ happy if some iterate of $S$ reaches $1$. Consider consecutive primes $p$ and $p+6$ such that both are happy and $S(p)$ and $S(p+6)$ are both prime.\n\nFor every such pair the smaller prime $p$ needs at least three iterations to reach $1$. More precisely, if $S^k(p)=1$ for an integer $k\\ge 0$, then $k\\ge 3$.",
+      "title": "A lower bound of three digit iterations for Neel’s smaller primes"
+    },
+    "zh": {
+      "contribution": "这个下界针对所有合格的起点，也包括已计算范围以外的起点。",
+      "credit": "Harry E. Neel 在 A396234 第二版陈述了这一下界，Sean A. Irvine 在第二十一版修订了这条评注。",
+      "motivation": "第一个例子经过三步到达一。有没有符合条件的起点可以更早到达？",
+      "statement": "记 $S(n)$ 为正整数 $n$ 的十进制各位数字的平方和。若反复施行 $S$ 能到达 $1$，就称 $n$ 为快乐数。考虑一对相邻素数 $p$ 和 $p+6$，要求两者都是快乐数，且 $S(p)$ 和 $S(p+6)$ 也都是素数。\n\n对每一对这样的素数，较小的素数 $p$ 至少要经过三次迭代才到达 $1$。确切地说，对任意非负整数 $k$，若 $S^k(p)=1$，则 $k\\ge 3$。",
+      "title": "Neel 数列中较小的素数至少迭代三次才到达一"
+    }
+  },
+  "repository": "lean4human/L4H-20261224-041033-8874-NeelHappyPrimeIterationBound",
+  "review_scope": {
+    "boundary_cases": "The happy condition supplies at least one hitting time. The lower bound concerns all hitting times including the first. The claim does not include an upper bound.",
+    "correspondence": {
+      "conclusion": "That time is at least three.",
+      "correspondence": "The digit list is decimal. Squaring and adding ignores its order. Each endpoint has its own existential iterate. Both first images must be prime. Excluding every prime strictly inside the gap enforces adjacency. The happy condition supplies at least one hitting time. The lower bound concerns all hitting times including the first. The claim does not include an upper bound.",
+      "definitions": "The exponent denotes iteration, with $S^0(p)=p$. Count steps from the smaller endpoint.",
+      "hypotheses": "A qualifying start and any nonnegative hitting time.",
+      "reviewer": "site-review-cKySuKJb4zvTm46F7d0KduHy34wKNcUzhSeMb6FYGd4",
+      "scope": "The happy condition supplies at least one hitting time. The lower bound concerns all hitting times including the first. The claim does not include an upper bound.",
+      "source_statement": "Let $S(n)$ be the sum of the squares of the decimal digits of $n$. Call $n$ happy if some iterate of $S$ reaches $1$. Consider consecutive primes $p$ and $p+6$ such that both are happy and $S(p)$ and $S(p+6)$ are both prime.\n\nFor every such pair the smaller prime $p$ needs at least three iterations to reach $1$. More precisely, if $S^k(p)=1$ for an integer $k\\ge 0$, then $k\\ge 3$."
+    },
+    "dependencies": "Decimal digits, list sum, primality, iteration and the natural order.",
+    "domains": "The exponent denotes iteration, with $S^0(p)=p$. Count steps from the smaller endpoint.",
+    "nonvacuity": "The first start reaches one after three steps.",
+    "preparer": "site-publication-b73de8bf5e82007f292f9a0cda6dcdc1477d11b0",
+    "reviewer": "site-review-cKySuKJb4zvTm46F7d0KduHy34wKNcUzhSeMb6FYGd4",
+    "source_sha256": "505aa73f7ecad2220d94c61a8b141b2858c404470090bc7c96d501017b592cc8",
+    "target_digest": "6c92b8bec92459c223d7eb61c8cf1ccc5e5ba4bf4bcc299f40a3e5f1a50e6da0"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Harry E. Neel"
+    ],
+    "locator": "Harry E. Neel, OEIS A396234, revision thirty one, lines five and eight, minimum number of iterations for the smaller member.",
+    "path": "README.md",
+    "prior_credit": "Harry E. Neel stated the lower bound in the second revision of A396234. Sean A. Irvine edited the comment in revision twenty one.",
+    "revision": "b73de8bf5e82007f292f9a0cda6dcdc1477d11b0",
+    "sha256": "505aa73f7ecad2220d94c61a8b141b2858c404470090bc7c96d501017b592cc8"
+  },
+  "source_digest": "505aa73f7ecad2220d94c61a8b141b2858c404470090bc7c96d501017b592cc8",
+  "sources": {
+    "README.md": {
+      "sha256": "505aa73f7ecad2220d94c61a8b141b2858c404470090bc7c96d501017b592cc8"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.Nat.Prime.Defs\nimport Mathlib.Data.Nat.Digits.Defs\nimport Mathlib.Logic.Function.Iterate\n\ndef neelStep (n : ℕ) : ℕ := ((Nat.digits 10 n).map (fun x => x ^ 2)).sum\n\ndef neelHappy (n : ℕ) : Prop := ∃ k : ℕ, neelStep^[k] n = 1\n\ndef neelPair (p : ℕ) : Prop :=\n  p.Prime ∧ (p + 6).Prime ∧ (∀ t : ℕ, p < t → t < p + 6 → ¬ t.Prime) ∧\n  neelHappy p ∧ neelHappy (p + 6) ∧ (neelStep p).Prime ∧ (neelStep (p + 6)).Prime\n\ndef wishpool_target_prop : Prop :=\n  ∀ p : ℕ, neelPair p → ∀ k : ℕ, neelStep^[k] p = 1 → 3 ≤ k\n",
+    "state": "preparing",
+    "target_digest": "6c92b8bec92459c223d7eb61c8cf1ccc5e5ba4bf4bcc299f40a3e5f1a50e6da0"
+  },
+  "target_id": "proposition"
+}
